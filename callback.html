@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla authorization code</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 24px; }
+    #result { font-size: 28px; word-break: break-all; margin: 20px 0; }
+    button { font-size: 22px; padding: 12px 24px; }
+  </style>
+</head>
+<body>
+  <h1>Tesla authorization</h1>
+  <div id="result">No code found on this page.</div>
+  <button id="copy" type="button">Copy</button>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    const value = code || (error ? ('Error: ' + error) : '');
+    const result = document.getElementById('result');
+    if (value) result.textContent = value;
+    document.getElementById('copy').addEventListener('click', async () => {
+      const text = result.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copy').textContent = 'Copied';
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNodeContents(result);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+      }
+    });
+  </script>
+</body>
+</html>
